@@ -1,0 +1,13 @@
+# Licensed local inputs
+
+`raw` and `processed` currently link to the preserved original project. Do not publish these links or their contents. No dataset was copied for finalization.
+
+The final replay needs all 126 XNAS regular sessions, April 1–September 30, 2026, from licensed NVDA and CRWV Nasdaq ITCH MBP-1 data. MBP-1 is venue-specific top-of-book, not consolidated NBBO. See `configs/default.yaml` and `scripts/prepare_sessions.py --help` for the existing decoder and feature preparation. Supply DBN files plus symbology metadata independently; no API key is needed to read local files.
+
+Set `data.processed_root` in `configs/final_strategy.json` to the parent of `run-YYYY-MM-DD-YYYY-MM-DD/` folders. Each folder contains `manifest.json`, `features/YYYY-MM-DD.parquet` and `events/YYYY-MM-DD/{NVDA,CRWV}.parquet`.
+
+Features have a sorted UTC DatetimeIndex, one-second regular-session grid excluding exact open/close. Both `nvda_` and `crwv_` prefixes require: mid, bid, ask, bid_size, ask_size, quote_age_ms, quote_valid, quote_available, quote_ts_event, volume, volatility_percentile, ret_1s, spread_bps. Observable clocks cannot exceed decision times. NVDA event columns required: ts_event, ts_recv, action, quote_valid, bid, ask, bid_size, ask_size. Retain invalidation records; do not filter to future valid quotes. Availability uses the later of receive and exchange timestamps.
+
+Private historical trade ledgers are required for exact archive comparison. Independently supplied data can be replayed explicitly with `python -m ai_hft.final_project --no-archive`; this skips only archive matching, not input, causal, accounting or liquidation checks. Summary results from different data must be regenerated and cannot be described as reconciled with the original archive.
+
+Detailed fills, one-second caches, raw records and private audit outputs are excluded from Git. Review applicable Databento redistribution terms before publishing derived price charts or example sessions.

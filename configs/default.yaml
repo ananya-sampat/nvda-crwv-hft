@@ -1,0 +1,10 @@
+raw_dir: data/raw
+processed_dir: data/processed
+start: '2026-04-01'
+end: '2026-07-31'
+chunk_rows: 250000
+processing_latency_ms: 0
+max_quote_age_ms: 2000
+clock: receive
+# Optional manually reviewed CSV with date,symbol,action columns.
+corporate_actions: null
