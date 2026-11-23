@@ -2,8 +2,6 @@
 
 ### An execution-aware intraday trading study
 
-Graduate Algorithmic Trading final project, Columbia University.
-
 **Abstract.** A frozen NVDA 15-minute opening-range breakout with one-minute acceptance generated **$131.52 net** on **73 trades** over 126 examined April–September 2026 sessions under a 500ms Nasdaq arrival-state IOC model. Net return is **0.526%** on a fixed $25,000 capital denominator; daily Sharpe is **1.55** and maximum daily-close drawdown **0.299%**. The mean-P&L confidence interval includes zero; June and August lose money, and examined validation fails doubled-cost stress. This is a positive selected historical outcome, **not proven alpha**.
 
 [Final research report](reports/FINAL_REPORT.md) · [PDF report](reports/FINAL_REPORT.pdf) · [Presentation materials](presentation/README.md) · [Final notebooks](notebooks/) · [Verified metrics](results/final/tables/performance_summary.csv)
